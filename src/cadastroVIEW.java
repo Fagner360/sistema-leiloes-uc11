@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -140,16 +143,36 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
+                                                  
         String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
+        String valorTexto = cadastroValor.getText();
         String status = "A Venda";
+
+        if (nome.trim().isEmpty() || valorTexto.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Preencha todos os campos antes de cadastrar!");
+            return;
+        }
+
+        int valor;
+        try {
+            valor = Integer.parseInt(valorTexto);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Valor inválido! Digite apenas números inteiros no campo Valor.");
+            return;
+        }
+
+        ProdutosDTO produto = new ProdutosDTO();
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
+        produto.setValor(valor);
         produto.setStatus(status);
-        
+
         ProdutosDAO produtodao = new ProdutosDAO();
         produtodao.cadastrarProduto(produto);
+
+        cadastroNome.setText("");
+        cadastroValor.setText("");
+    
+
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
